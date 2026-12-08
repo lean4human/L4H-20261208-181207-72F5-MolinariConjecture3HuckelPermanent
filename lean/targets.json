@@ -24,6 +24,30 @@
           "value": "该恒等式用行列式计算这族 Hückel 矩阵的无符号加权排列项之和。结合 Molinari 的 Pascal 矩阵行列式恒等式，可将相应的永久式化为较低阶的行列式。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = k = 0 the unique entry is x₀+y₀. At k = n the matrix is the single row block Tₙ. At k = 0 the trapezium is Hₙ by definitional equality. Zero and cancelling weights are included.",
+        "correspondence": {
+          "conclusion": "The permanent equals the determinant of the same triangle matrix in the first branch and of the same retained trapezium matrix in the second branch.",
+          "correspondence": "Order the sites by source row and then by column to obtain the printed block matrices. Simultaneous relabeling of the two axes preserves determinant and permanent. For each pair of dimensions only a finite tuple of x and y values enters the sums.",
+          "definitions": "Sites in source row m have columns 0 through 2m. T₀ = [x₀+y₀]. Each positive-row block has horizontal unit entries, yₘ at (0,2m), and xₘ at (2m,0). Rₘ has unit entries at (2a+1,2a), 0 ≤ a < m, with its transpose in the opposite block. The trapezium retains all sites in rows k through n as a principal submatrix.",
+          "hypotheses": "The source allows independent free boundary weights xₘ and yₘ. Bulk entries are fixed as displayed. The Lean ring formulation imposes no specialization, conjugacy, invertibility or nonvanishing conditions.",
+          "reviewer": "site-review-iAftcDZbwACrx8DAITHmLzfjkjB95wGqgewgSGrLTKM",
+          "scope": "Both parts of Conjecture 3 are explicit, including k=0 and k=n. Conjectures 1 and 2 concern reduced Pascal determinants. They use the same starting matrices and make different claims.",
+          "source_statement": "Luca Guido Molinari, Graphene nanocones and Pascal matrices, arXiv:2206.14428v2, §6, Conjecture 3, printed and PDF p. 10. Its definitions are on pp. 2, 4, and 9."
+        },
+        "dependencies": "The target uses Mathlib determinant and permanent. The independently compiled proof cites the fixed TrureTuring theorem HoneycombTrapeziumHuckelPermanent.result. Its Hückel matrix is definitionally equal to the frozen trapezium and it applies to every k, n and every choice of the two weights.",
+        "domains": "For each n in ℕ, both weight functions are arbitrary. The trapezium branch also binds k in ℕ with k ≤ n. The entire conjunction is quantified over a universe-polymorphic commutative ring. For each size the difference of the two sums is an integer polynomial in the free weights. If it vanishes for every complex tuple, it is the zero polynomial and specializes to every commutative ring.",
+        "evidence": {
+          "audit_sha256": "24875ceda136c734f3565dfcb2368ee5613b1de83f7418ca7e8e47e8914c3fce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee8241d4f55a29a256093151b32f955ee1fed42172f8f2c35fb32dff5647353d"
+        },
+        "nonvacuity": "There are (n+1)²−k² retained sites for k ≤ n, including 2n+1 when k = n. Every finite tuple of source weights extends to two functions on ℕ.",
+        "preparer": "site-publication-cf38cd531129bb8df26036991f9e6077831a6397",
+        "reviewer": "site-review-iAftcDZbwACrx8DAITHmLzfjkjB95wGqgewgSGrLTKM",
+        "source_sha256": "b473ad1b2aeb6bfa1cb3099415a74aebb24ebc54eeb61017ccb6322ee4c54161",
+        "target_digest": "a80d45351bacb4ea383ba2b8b4fca6b6169bb34ee4a334441de98b25fc8efb55"
+      },
       "source": {
         "authors": [
           "Luca Guido Molinari"
@@ -34,7 +58,7 @@
         "revision": "cf38cd531129bb8df26036991f9e6077831a6397",
         "sha256": "b473ad1b2aeb6bfa1cb3099415a74aebb24ebc54eeb61017ccb6322ee4c54161"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a80d45351bacb4ea383ba2b8b4fca6b6169bb34ee4a334441de98b25fc8efb55"
     }
   }
