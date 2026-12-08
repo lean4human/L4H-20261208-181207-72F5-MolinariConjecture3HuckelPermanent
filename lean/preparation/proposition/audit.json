@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = k = 0 the unique entry is x₀+y₀. At k = n the matrix is the single row block Tₙ. At k = 0 the trapezium is Hₙ by definitional equality. Zero and cancelling weights are included.",
+      "clause": "independent-weights-and-sites",
+      "conclusion": "The permanent equals the determinant of the same triangle matrix in the first branch and of the same retained trapezium matrix in the second branch.",
+      "definitions": "MolinariC3.Site k n indexes a local row r by Fin (n+1−k) and gives it 2(r+k)+1 columns, so no weight is relabelled.",
+      "dependencies": "The target uses Mathlib determinant and permanent. The independently compiled proof cites the fixed TrureTuring theorem HoneycombTrapeziumHuckelPermanent.result. Its Hückel matrix is definitionally equal to the frozen trapezium and it applies to every k, n and every choice of the two weights.",
+      "hypotheses": "The source allows independent free boundary weights xₘ and yₘ. Bulk entries are fixed as displayed. The Lean ring formulation imposes no specialization, conjugacy, invertibility or nonvanishing conditions.",
+      "nonvacuity": "There are (n+1)²−k² retained sites for k ≤ n, including 2n+1 when k = n. Every finite tuple of source weights extends to two functions on ℕ.",
+      "quantifiers": "For each n in ℕ, both weight functions are arbitrary. The trapezium branch also binds k in ℕ with k ≤ n. The entire conjunction is quantified over a universe-polymorphic commutative ring.",
+      "scope_and_credit": "Molinari introduces both free row parameters in §1, p. 2. For fixed dimensions both permutation sums are integer polynomials, so equality for all complex tuples is equivalent to the stated commutative-ring identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 there is one site and its only entry is the sum x₀+y₀.",
+      "clause": "row-blocks",
+      "conclusion": "The block is exactly Tₘ from §3, with the x and y orientations in the displayed T₁ and T₂.",
+      "definitions": "Sites in source row m have columns 0 through 2m. T₀ = [x₀+y₀]. Each positive-row block has horizontal unit entries, yₘ at (0,2m), and xₘ at (2m,0). Rₘ has unit entries at (2a+1,2a), 0 ≤ a < m, with its transpose in the opposite block. The trapezium retains all sites in rows k through n as a principal submatrix.",
+      "dependencies": "The dependent column bound in MolinariC3.Site makes the m = 0 branch a singleton.",
+      "hypotheses": "For m>0 the two ends are separated by 2m ≥ 2, so neither directed corner overlaps a unit horizontal entry.",
+      "nonvacuity": "The displayed H₂, T₁ and T₂ give examples of both oriented boundary entries.",
+      "quantifiers": "Each pair of columns within every retained source row m is covered.",
+      "scope_and_credit": "These are the author’s positive-row and apex blocks in §3, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the only lower-block unit entry is at (1,0). The apex alone has no off-diagonal block.",
+      "clause": "vertical-blocks",
+      "conclusion": "Rₘ appears below the block diagonal. The reverse comparison swaps the site arguments and yields Rₘᵀ. Nonadjacent blocks are zero.",
+      "definitions": "The lower row index i being odd and equal to j+1 is precisely (i,j) = (2a+1,2a).",
+      "dependencies": "MolinariC3.triangle uses verticalEntry in both adjacent-row cases.",
+      "hypotheses": "The row widths 2m+1 and 2m−1 give 0 ≤ a < m.",
+      "nonvacuity": "The printed R₁, R₂ and R₃ display the vertical entries on their natural domains.",
+      "quantifiers": "For each adjacent pair of source rows, with lower row index m and upper row index m−1, all column pairs are covered.",
+      "scope_and_credit": "The adjacent-row blocks are from §3, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = k = 0 the unique entry is x₀+y₀. At k = n the matrix is the single row block Tₙ. At k = 0 the trapezium is Hₙ by definitional equality. Zero and cancelling weights are included.",
+      "clause": "trapezium-restriction",
+      "conclusion": "The principal submatrix deletes 1+3+⋯+(2k−1) = k² entries from each axis and retains the original weights.",
+      "definitions": "The row map is local index r ↦ r+k and the column keeps its index. The same map is used on both axes.",
+      "dependencies": "The Fin bound proves r+k ≤ n and the retained column bound is exactly the original one.",
+      "hypotheses": "The source allows independent free boundary weights xₘ and yₘ. Bulk entries are fixed as displayed. The Lean ring formulation imposes no specialization, conjugacy, invertibility or nonvanishing conditions.",
+      "nonvacuity": "There are (n+1)²−k² retained sites for k ≤ n, including 2n+1 when k = n. Every finite tuple of source weights extends to two functions on ℕ.",
+      "quantifiers": "The retained rows are k through n inclusive for every 0 ≤ k ≤ n.",
+      "scope_and_credit": "The construction is from §5, p. 9. The paper’s H₆,₇ has 13+15 = 28 sites.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = k = 0 the unique entry is x₀+y₀. At k = n the matrix is the single row block Tₙ. At k = 0 the trapezium is Hₙ by definitional equality. Zero and cancelling weights are included.",
+      "clause": "triangle-permanent-identity",
+      "conclusion": "The permanent equals the determinant of the same triangle matrix in the first branch and of the same retained trapezium matrix in the second branch.",
+      "definitions": "Sites in source row m have columns 0 through 2m. T₀ = [x₀+y₀]. Each positive-row block has horizontal unit entries, yₘ at (0,2m), and xₘ at (2m,0). Rₘ has unit entries at (2a+1,2a), 0 ≤ a < m, with its transpose in the opposite block. The trapezium retains all sites in rows k through n as a principal submatrix.",
+      "dependencies": "The target uses Mathlib determinant and permanent. The independently compiled proof cites the fixed TrureTuring theorem HoneycombTrapeziumHuckelPermanent.result. Its Hückel matrix is definitionally equal to the frozen trapezium and it applies to every k, n and every choice of the two weights.",
+      "hypotheses": "The source allows independent free boundary weights xₘ and yₘ. Bulk entries are fixed as displayed. The Lean ring formulation imposes no specialization, conjugacy, invertibility or nonvanishing conditions.",
+      "nonvacuity": "There are (n+1)²−k² retained sites for k ≤ n, including 2n+1 when k = n. Every finite tuple of source weights extends to two functions on ℕ.",
+      "quantifiers": "Every natural n and both independent functions of weights are covered.",
+      "scope_and_credit": "This is the first sentence of Conjecture 3, §6, p. 10. Conjecture 1 equates two determinants, using a reduced Pascal matrix on its right-hand side.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = k = 0 the unique entry is x₀+y₀. At k = n the matrix is the single row block Tₙ. At k = 0 the trapezium is Hₙ by definitional equality. Zero and cancelling weights are included.",
+      "clause": "trapezium-permanent-identity",
+      "conclusion": "The permanent equals the determinant of the same triangle matrix in the first branch and of the same retained trapezium matrix in the second branch.",
+      "definitions": "Sites in source row m have columns 0 through 2m. T₀ = [x₀+y₀]. Each positive-row block has horizontal unit entries, yₘ at (0,2m), and xₘ at (2m,0). Rₘ has unit entries at (2a+1,2a), 0 ≤ a < m, with its transpose in the opposite block. The trapezium retains all sites in rows k through n as a principal submatrix.",
+      "dependencies": "The target uses Mathlib determinant and permanent. The independently compiled proof cites the fixed TrureTuring theorem HoneycombTrapeziumHuckelPermanent.result. Its Hückel matrix is definitionally equal to the frozen trapezium and it applies to every k, n and every choice of the two weights.",
+      "hypotheses": "The source allows independent free boundary weights xₘ and yₘ. Bulk entries are fixed as displayed. The Lean ring formulation imposes no specialization, conjugacy, invertibility or nonvanishing conditions.",
+      "nonvacuity": "There are (n+1)²−k² retained sites for k ≤ n, including 2n+1 when k = n. Every finite tuple of source weights extends to two functions on ℕ.",
+      "quantifiers": "The second branch binds every natural pair k, n subject to k ≤ n.",
+      "scope_and_credit": "This is the second sentence of Conjecture 3, §6, p. 10. Its k = 0 instance is the triangle assertion. Conjecture 2 gives a reduced Pascal determinant for Hₖ,ₙ.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee8241d4f55a29a256093151b32f955ee1fed42172f8f2c35fb32dff5647353d",
+  "repository": "lean4human/L4H-20261208-181207-72F5-MolinariConjecture3HuckelPermanent",
+  "reviewer_operation": "site-review-iAftcDZbwACrx8DAITHmLzfjkjB95wGqgewgSGrLTKM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v2 §6 contains exactly the triangle and trapezium assertions. Page 2 supplies independent x and y values per row. The displays on p. 4 determine the apex, the two oriented row corners, the adjacent horizontal edges and each Rₘ and its transpose. The (n+1)² count and rows indexed 0 through n govern the matrix size. Page 9 determines the retained principal submatrix. The original reports small-size checks and cites Harari’s general signed graph-cover expansion. The adjacent assertion about even contributing permutations is the parity condition that gives the desired identity. Sections 7 and 8 establish determinant properties and reductions, leaving the permanent identity as the named conjecture. The two equality clauses compare each Hückel matrix with itself under the two operations. For fixed size, the difference is an integer polynomial, so the commutative-ring statement is the algebraic form of the arbitrary-weight identity. The fixed TrureTuring result supplies the all-size proof, including the triangle by specialization at k = 0.",
+  "source_digest": "b473ad1b2aeb6bfa1cb3099415a74aebb24ebc54eeb61017ccb6322ee4c54161",
+  "target_id": "proposition"
+}
