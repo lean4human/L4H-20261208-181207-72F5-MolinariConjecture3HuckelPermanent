@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The two sequences of row weights $(x_m)$ and $(y_m)$ are independent free parameters.",
+      "id": "independent-weights-and-sites",
+      "lean_fragment": "∀ (R : Type u) [CommRing R],\n    (∀ (n : ℕ) (x y : ℕ → R),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $m>0$, the diagonal block $T_m$ has $1$ at $(i,j)$ when $|i-j|=1$, $y_m$ at $(0,2m)$, $x_m$ at $(2m,0)$, and zero elsewhere.",
+      "id": "row-blocks",
+      "lean_fragment": "if m = 0 then x 0 + y 0\n  else if i + 1 = j ∨ j + 1 = i then 1\n  else if i = 0 ∧ j = 2 * m then y m\n  else if i = 2 * m ∧ j = 0 then x m\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $1$ at $(2a+1,2a)$ for $0\\le a<m$ and zero elsewhere. The opposite block is $R_m^{\\mathsf T}$.",
+      "id": "vertical-blocks",
+      "lean_fragment": "if i % 2 = 1 ∧ i = j + 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le k\\le n$, $H_{k,n}$ is the principal submatrix on source rows $k,\\ldots,n$.",
+      "id": "trapezium-restriction",
+      "lean_fragment": "(MolinariC3.triangle n x y).submatrix MolinariC3.retainedSite MolinariC3.retainedSite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 0$, $\\operatorname{per} H_n(\\mathbf{x},\\mathbf{y})=\\det H_n(\\mathbf{x},\\mathbf{y})$.",
+      "id": "triangle-permanent-identity",
+      "lean_fragment": "(MolinariC3.triangle n x y).permanent = (MolinariC3.triangle n x y).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $0\\le k\\le n$, $\\operatorname{per} H_{k,n}(\\mathbf{x},\\mathbf{y})=\\det H_{k,n}(\\mathbf{x},\\mathbf{y})$.",
+      "id": "trapezium-permanent-identity",
+      "lean_fragment": "(∀ (k n : ℕ), k ≤ n → ∀ (x y : ℕ → R),\n      (MolinariC3.trapezium k n x y).permanent = (MolinariC3.trapezium k n x y).det)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf38cd531129bb8df26036991f9e6077831a6397",
+  "reading": {
+    "en": {
+      "contribution": "The target retains both assertions of Conjecture 3 at all source sizes with independent boundary weights. The triangle is recovered by setting k = 0.",
+      "credit": "Luca Guido Molinari posed both parts in arXiv:2206.14428v1 in 2022 and retained them in v2. Molinari reported small-size checks and cited Frank Harary for the general graph-cover expansion. The preprint spells his surname Harari, and the cited SIAM article at DOI 10.1137/1004057 identifies him as Harary. The all-size Lean proof is credited to TrureTuring PR #41863 with proof commits by Loning (@loning).",
+      "motivation": "The equality identifies the unsigned weighted permutation sum of the Hückel matrix with its determinant.",
+      "statement": "Prove or disprove the two assertions of Conjecture 3 for all sizes and independent row weights.\n\n- For every $n\\ge 0$, $\\operatorname{per} H_n(\\mathbf{x},\\mathbf{y})=\\det H_n(\\mathbf{x},\\mathbf{y})$.\n- For every $0\\le k\\le n$, $\\operatorname{per} H_{k,n}(\\mathbf{x},\\mathbf{y})=\\det H_{k,n}(\\mathbf{x},\\mathbf{y})$.\n\nThe second assertion implies the first by taking $k=0$, since $H_{0,n}=H_n$.",
+      "title": "Molinari’s Conjecture 3 on Hückel permanents of honeycomb triangles and trapezia"
+    },
+    "zh": {
+      "contribution": "冻结目标保留猜想 3 中三角形和梯形的两项断言，覆盖原文全部尺寸和独立边界权。梯形取 k = 0 即得三角形。",
+      "credit": "Luca Guido Molinari 于 2022 年提出这两项断言并报告小尺寸核查，文中将图覆盖展开归功于 Frank Harary。预印本将其姓氏写作 Harari，引文所指的 SIAM 论文（DOI 10.1137/1004057）署名为 Harary。完整 Lean 证明见 TrureTuring PR #41863，证明提交作者为 Loning（@loning）。",
+      "motivation": "该等式把蜂窝 Hückel 矩阵的无符号加权排列和写成同一矩阵的行列式。",
+      "statement": "证明或否证猜想 3 的两项断言，尺寸任意，边界权逐行独立。\n\n- 对每个 $n\\ge 0$，$\\operatorname{per} H_n(\\mathbf{x},\\mathbf{y})=\\det H_n(\\mathbf{x},\\mathbf{y})$。\n- 对每组 $0\\le k\\le n$，$\\operatorname{per} H_{k,n}(\\mathbf{x},\\mathbf{y})=\\det H_{k,n}(\\mathbf{x},\\mathbf{y})$。\n\n取 $k=0$ 得 $H_{0,n}=H_n$，因此梯形断言蕴含三角形断言。",
+      "title": "Molinari 关于蜂窝三角形和梯形的 Hückel 矩阵永久式的猜想 3"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-181207-72F5-MolinariConjecture3HuckelPermanent",
+  "review_scope": {
+    "boundary_cases": "At n = k = 0 the unique entry is x₀+y₀. At k = n the matrix is the single row block Tₙ. At k = 0 the trapezium is Hₙ by definitional equality. Zero and cancelling weights are included.",
+    "correspondence": {
+      "conclusion": "The permanent equals the determinant of the same triangle matrix in the first branch and of the same retained trapezium matrix in the second branch.",
+      "correspondence": "Order the sites by source row and then by column to obtain the printed block matrices. Simultaneous relabeling of the two axes preserves determinant and permanent. For each pair of dimensions only a finite tuple of x and y values enters the sums.",
+      "definitions": "Sites in source row m have columns 0 through 2m. T₀ = [x₀+y₀]. Each positive-row block has horizontal unit entries, yₘ at (0,2m), and xₘ at (2m,0). Rₘ has unit entries at (2a+1,2a), 0 ≤ a < m, with its transpose in the opposite block. The trapezium retains all sites in rows k through n as a principal submatrix.",
+      "hypotheses": "The source allows independent free boundary weights xₘ and yₘ. Bulk entries are fixed as displayed. The Lean ring formulation imposes no specialization, conjugacy, invertibility or nonvanishing conditions.",
+      "reviewer": "site-review-iAftcDZbwACrx8DAITHmLzfjkjB95wGqgewgSGrLTKM",
+      "scope": "Both parts of Conjecture 3 are explicit, including k=0 and k=n. Conjectures 1 and 2 concern reduced Pascal determinants. They use the same starting matrices and make different claims.",
+      "source_statement": "Luca Guido Molinari, Graphene nanocones and Pascal matrices, arXiv:2206.14428v2, §6, Conjecture 3, printed and PDF p. 10. Its definitions are on pp. 2, 4, and 9."
+    },
+    "dependencies": "The target uses Mathlib determinant and permanent. The independently compiled proof cites the fixed TrureTuring theorem HoneycombTrapeziumHuckelPermanent.result. Its Hückel matrix is definitionally equal to the frozen trapezium and it applies to every k, n and every choice of the two weights.",
+    "domains": "For each n in ℕ, both weight functions are arbitrary. The trapezium branch also binds k in ℕ with k ≤ n. The entire conjunction is quantified over a universe-polymorphic commutative ring. For each size the difference of the two sums is an integer polynomial in the free weights. If it vanishes for every complex tuple, it is the zero polynomial and specializes to every commutative ring.",
+    "nonvacuity": "There are (n+1)²−k² retained sites for k ≤ n, including 2n+1 when k = n. Every finite tuple of source weights extends to two functions on ℕ.",
+    "preparer": "site-publication-cf38cd531129bb8df26036991f9e6077831a6397",
+    "reviewer": "site-review-iAftcDZbwACrx8DAITHmLzfjkjB95wGqgewgSGrLTKM",
+    "source_sha256": "b473ad1b2aeb6bfa1cb3099415a74aebb24ebc54eeb61017ccb6322ee4c54161",
+    "target_digest": "a80d45351bacb4ea383ba2b8b4fca6b6169bb34ee4a334441de98b25fc8efb55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luca Guido Molinari"
+    ],
+    "locator": "arXiv:2206.14428v2, §6, Conjecture 3, printed and PDF p. 10. Free row weights are introduced on p. 2, the Hückel blocks in §3 on p. 4, and the retained trapezium in §5 on p. 9.",
+    "path": "README.md",
+    "prior_credit": "Molinari posed both assertions in the 2022 paper and reported small-size checks. TrureTuring contributors proved the all-size identity in Lean in PR #41863, whose proof commits are attributed to Loning (@loning). The paper credits Harari for the general graph-cover expansion used in §6.",
+    "revision": "cf38cd531129bb8df26036991f9e6077831a6397",
+    "sha256": "b473ad1b2aeb6bfa1cb3099415a74aebb24ebc54eeb61017ccb6322ee4c54161"
+  },
+  "source_digest": "b473ad1b2aeb6bfa1cb3099415a74aebb24ebc54eeb61017ccb6322ee4c54161",
+  "sources": {
+    "README.md": {
+      "sha256": "b473ad1b2aeb6bfa1cb3099415a74aebb24ebc54eeb61017ccb6322ee4c54161"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.LinearAlgebra.Matrix.Permanent\n\nuniverse u\n\n/-- Sites in source rows `k, …, n`. The local row `m` has source index `m.val + k`. -/\nabbrev MolinariC3.Site (k n : ℕ) := Σ m : Fin (n + 1 - k), Fin (2 * (m.val + k) + 1)\n\n/-- The row block `T_m` in §3 of arXiv:2206.14428v2. -/\ndef MolinariC3.rowEntry {R : Type u} [CommRing R]\n    (x y : ℕ → R) (m i j : ℕ) : R :=\n  if m = 0 then x 0 + y 0\n  else if i + 1 = j ∨ j + 1 = i then 1\n  else if i = 0 ∧ j = 2 * m then y m\n  else if i = 2 * m ∧ j = 0 then x m\n  else 0\n\n/-- The vertical block from a lower source row to the row immediately above it. -/\ndef MolinariC3.verticalEntry {R : Type u} [CommRing R] (i j : ℕ) : R :=\n  if i % 2 = 1 ∧ i = j + 1 then 1 else 0\n\n/-- The Hückel matrix `H_n` on all source rows. -/\ndef MolinariC3.triangle {R : Type u} [CommRing R] (n : ℕ) (x y : ℕ → R) :\n    Matrix (MolinariC3.Site 0 n) (MolinariC3.Site 0 n) R := fun a b =>\n  if a.1 = b.1 then MolinariC3.rowEntry x y a.1.val a.2.val b.2.val\n  else if a.1.val = b.1.val + 1 then MolinariC3.verticalEntry a.2.val b.2.val\n  else if b.1.val = a.1.val + 1 then MolinariC3.verticalEntry b.2.val a.2.val\n  else 0\n\n/-- Embed the retained sites into the triangle, keeping their source row and column. -/\ndef MolinariC3.retainedSite {k n : ℕ} (a : MolinariC3.Site k n) :\n    MolinariC3.Site 0 n :=\n  ⟨⟨a.1.val + k, by have := a.1.isLt; omega⟩,\n    ⟨a.2.val, by simpa using a.2.isLt⟩⟩\n\n/-- The Hückel matrix `H_{k,n}` of §5, obtained by taking the principal submatrix\non rows `k, …, n`. At `k = 0` it is the triangle. -/\ndef MolinariC3.trapezium {R : Type u} [CommRing R] (k n : ℕ) (x y : ℕ → R) :\n    Matrix (MolinariC3.Site k n) (MolinariC3.Site k n) R :=\n  (MolinariC3.triangle n x y).submatrix MolinariC3.retainedSite MolinariC3.retainedSite\n\n/-- Luca Guido Molinari, arXiv:2206.14428v2, §6, Conjecture 3.\nBoth assertions are stated in their commutative-ring form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [CommRing R],\n    (∀ (n : ℕ) (x y : ℕ → R),\n      (MolinariC3.triangle n x y).permanent = (MolinariC3.triangle n x y).det) ∧\n    (∀ (k n : ℕ), k ≤ n → ∀ (x y : ℕ → R),\n      (MolinariC3.trapezium k n x y).permanent = (MolinariC3.trapezium k n x y).det)\n",
+    "state": "preparing",
+    "target_digest": "a80d45351bacb4ea383ba2b8b4fca6b6169bb34ee4a334441de98b25fc8efb55"
+  },
+  "target_id": "proposition"
+}
